@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff0f6" />
+  <title>Riya's Day ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink:#f5a9c8;--rose:#d96f9b;--ink:#493746;--cream:#fff9fc;--lav:#eee8ff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:"DM Sans",sans-serif;background:linear-gradient(145deg,#fff8fb,#f9edff 55%,#fff4ed);overflow-x:hidden}
+    .sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .sparkles span{position:absolute;color:#e69abd;opacity:.55;animation:float 9s linear infinite}
+    @keyframes float{0%{transform:translateY(105vh) rotate(0)}100%{transform:translateY(-10vh) rotate(300deg)}}
+    header,main,footer{position:relative;z-index:1}
+    header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,6vw,80px)}
+    .brand{font-family:"Playfair Display",serif;font-size:1.35rem;color:#a94f7b}
+    nav a{color:#81536c;text-decoration:none;margin-left:22px;font-size:.9rem}
+    .hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:40px 18px 70px}
+    .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:#b66a91;font-weight:700}
+    h1{font:700 clamp(3rem,10vw,6.6rem)/1.04 "Playfair Display",serif;margin:15px 0;color:#a94f7b}
+    .subtitle{font-size:clamp(1rem,2.5vw,1.2rem);max-width:560px;line-height:1.8;margin:0 auto 28px;color:#765b6d}
+    .pill{display:inline-block;background:#fff;border:1px solid #f4d5e4;padding:10px 18px;border-radius:999px;color:#a94f7b;font-size:.9rem}
+    .open-btn,.action{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(120deg,#e88eb4,#b98ee8);color:white;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 12px 28px #d58ab544;transition:.2s}
+    .open-btn:hover,.action:hover{transform:translateY(-3px);box-shadow:0 16px 32px #d58ab566}
+    .envelope{font-size:4.5rem;margin:18px 0 8px;filter:drop-shadow(0 8px 10px #d58ab533);animation:bob 3s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+    section{padding:76px 18px;max-width:1050px;margin:auto}
+    .section-title{text-align:center;font:700 clamp(2rem,5vw,3.1rem) "Playfair Display",serif;color:#a94f7b;margin:0 0 12px}
+    .section-sub{text-align:center;color:#876d7e;margin:0 auto 34px;line-height:1.7}
+    .photo-card{max-width:680px;margin:auto;background:#fff;padding:13px;border-radius:25px;box-shadow:0 18px 55px #8c58721c;transform:rotate(-1deg)}
+    .photo-card img{display:block;width:100%;height:auto;border-radius:17px}
+    .caption{text-align:center;padding:16px 8px 8px;font-family:"Playfair Display",serif;font-size:1.25rem;color:#a94f7b}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+    .memory{background:#ffffffc9;border:1px solid #f4dce8;border-radius:22px;padding:25px;text-align:center;box-shadow:0 12px 30px #a76b8610}
+    .memory .emoji{font-size:2rem}.memory h3{font-family:"Playfair Display",serif;color:#a94f7b;margin:12px 0 7px}.memory p{font-size:.93rem;line-height:1.65;color:#806a79;margin:0}
+    .letter{max-width:720px;margin:auto;padding:clamp(25px,5vw,48px);border-radius:28px;background:#ffffffd9;border:1px solid #f3d9e7;box-shadow:0 18px 55px #8c58721c;text-align:center;line-height:1.9}
+    .letter h2{font:700 2rem "Playfair Display",serif;color:#a94f7b;margin-top:0}
+    .letter p{color:#765f70}
+    .signature{font:italic 1.35rem "Playfair Display",serif;color:#b05c87;margin-top:18px}
+    footer{text-align:center;padding:30px 15px 45px;color:#9a7c8e;font-size:.85rem}
+    .hidden{display:none}.reveal{animation:reveal .8s ease both}@keyframes reveal{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    .confetti{position:fixed;top:-20px;z-index:9;pointer-events:none;animation:fall 3.5s linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+    @media(max-width:700px){nav a{margin-left:10px;font-size:.8rem}.grid{grid-template-columns:1fr}.hero{min-height:78vh}header{padding:18px}.brand{font-size:1.1rem}}
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true" id="sparkles"></div>
+  <header>
+    <div class="brand">✿ Riya's Day</div>
+    <nav><a href="#memories">Memories</a><a href="#message">A Note</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">A little page made with love & joy</div>
+        <div class="envelope">💌</div>
+        <h1>Riya's Day</h1>
+        <p class="subtitle">A little celebration for someone who makes ordinary days feel a bit more magical.</p>
+        <div class="pill">For Riya Barman · Dhunu · Gedii</div>
+        <p style="margin:28px 0 0"><button class="open-btn" id="openBtn">Open your surprise ✨</button></p>
+        <p style="font-size:.82rem;color:#a18194;margin-top:12px">A tiny surprise is waiting below</p>
+      </div>
+    </section>
+
+    <div id="surprise" class="hidden">
+      <section class="reveal" id="memories">
+        <p class="eyebrow" style="text-align:center">Little moments, lovely memories</p>
+        <h2 class="section-title">A page full of smiles 🌷</h2>
+        <p class="section-sub">Some pictures deserve their own little corner.</p>
+        <div class="photo-card">
+          <img src="assets/riya-photo.jpg" alt="Photo collage shared for Riya's Day">
+          <div class="caption">A lovely collection of moments ✨</div>
+        </div>
+      </section>
+
+      <section class="reveal">
+        <h2 class="section-title">A few little things 💗</h2>
+        <p class="section-sub">The details that make this page hers.</p>
+        <div class="grid">
+          <article class="memory"><div class="emoji">🌸</div><h3>Name</h3><p>Riya Barman</p></article>
+          <article class="memory"><div class="emoji">🧸</div><h3>Favourite names</h3><p>Dhunu · Gedii</p></article>
+          <article class="memory"><div class="emoji">🎂</div><h3>Birthday</h3><p>6 December</p></article>
+        </div>
+      </section>
+
+      <section class="reveal" id="message">
+        <div class="letter">
+          <h2>Dear Riya, 🌷</h2>
+          <p>May your days be filled with kind people, happy little surprises, new adventures and plenty of reasons to smile.</p>
+          <p>Keep being curious, keep dreaming big, and enjoy every little moment that makes life special. Today is your day!</p>
+          <div class="signature">With warm wishes ♡</div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Made especially for Riya's Day · ✨</footer>
+
+  <script>
+    const sparkleBox=document.getElementById('sparkles');
+    for(let i=0;i<24;i++){const s=document.createElement('span');s.textContent=['✦','✧','♡','✿'][i%4];s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*9)+'s';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.fontSize=(12+Math.random()*18)+'px';sparkleBox.appendChild(s)}
+    function celebrate(){for(let i=0;i<65;i++){const c=document.createElement('div');c.className='confetti';c.textContent=['✦','✿','♡','✨','🌸'][Math.floor(Math.random()*5)];c.style.left=Math.random()*100+'vw';c.style.fontSize=(12+Math.random()*18)+'px';c.style.animationDelay=Math.random()*.9+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4600)}}
+    document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('surprise').classList.remove('hidden');document.getElementById('surprise').scrollIntoView({behavior:'smooth'});celebrate();document.getElementById('openBtn').textContent='Surprise opened 💖'});
+  </script>
+</body>
+</html>
